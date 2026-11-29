@@ -52,6 +52,6 @@ std::expected<void, std::system_error> copy_file(const std::string& src_path, co
  const std::string& log_path = "/tmp/copy_logfile");
 
 // Modificacionpara llevar un registro de los ficheros que se han copiado y su tamaño.
-std::expected<void, std::system_error> log_copied_file(const std::string& log_path, const std::string& file_path, std::size_t file_size)
+std::expected<void, std::system_error> log_copied_file(const std::string& log_path, const std::string& file_path, std::size_t file_size);
 
 #endif

@@ -125,7 +125,7 @@ std::expected<void, std::system_error> log_copied_file(const std::string& log_pa
     std::size_t total_written = 0;
 
     while (total_written < entry.size()) { // Se escriben todos los bytes de la cadena entry en log_fd, reintentandose si errno = EINTR (falso error)
-        ssize_t written = write(log_fd, entry.data() + total_written, entry.size() - total_written) {
+        ssize_t written = write(log_fd, entry.data() + total_written, entry.size() - total_written);
             if(written == -1) {
                 if(errno == EINTR) continue;
                 auto error = system_error_from_errno("ERROR al escribir en el fichero registro.");
@@ -133,7 +133,6 @@ std::expected<void, std::system_error> log_copied_file(const std::string& log_pa
                 return error;
             }
             total_written += static_cast<std::size_t>(written);
-        }
     }
     close(log_fd);
     return {};
@@ -217,7 +216,7 @@ std::expected<void, std::system_error> copy_file(const std::string& src_path, co
     // llamada al sistema fstat() pasa a dest_st.st_size el tamaño en bytes.
 
     struct stat dest_st{};
-    if(fstat(dest_st, &dest_st) == -1) {
+    if(fstat(dest_fd, &dest_st) == -1) {
         auto error = system_error_from_errno("ERROR al obtener el tamaño del archivo DESTINO.");
         close(src_fd);
         close(dest_fd);
